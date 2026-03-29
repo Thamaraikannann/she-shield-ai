@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>She Shield AI — Your Smart Safety Companion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── Page-load fade-in ── */
+    body { animation: pageFadeIn .5s ease both; }
+    @keyframes pageFadeIn { from { opacity:0 } to { opacity:1 } }
+  </style>
+</head>
+<body>
+
+<!-- ── TOAST ── -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:9999">
+  <div id="appToast" class="toast align-items-center text-white border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body fw-semibold" id="toastMsg"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      <span class="brand-icon"><i class="bi bi-shield-heart-fill"></i></span>
+      <span class="brand-text">She Shield <span class="brand-ai">AI</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#ai-assistant">AI Assistant</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacts">Contacts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tips">Safety Tips</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="btn nav-sos-btn" href="#sos"><i class="bi bi-exclamation-octagon-fill me-1"></i>SOS</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home" class="hero-section">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-blob b3"></div>
+  <!-- Radial spotlight behind SOS -->
+  <div class="hero-spotlight"></div>
+
+  <div class="container hero-content">
+    <div class="row align-items-center gy-5">
+
+      <!-- LEFT: Text -->
+      <div class="col-lg-6 text-white">
+        <div class="hero-pill mb-4">
+          <span class="pill-dot"></span>
+          <span>AI-Powered Safety &nbsp;·&nbsp; Real-Time Alerts &nbsp;·&nbsp; Always On</span>
+        </div>
+
+        <h1 class="hero-title text-start">
+          She Shield
+          <span class="hero-title-ai">AI</span>
+        </h1>
+
+        <p class="hero-sub text-start">Your Smart Safety Companion</p>
+        <p class="hero-desc text-start">
+          Because every woman deserves to feel safe.<br/>
+          One tap sends your location, triggers alerts, and connects you to your trusted circle — in under 3 seconds.
+        </p>
+
+        <div class="hero-cta justify-content-start mb-5">
+          <a href="#features" class="btn btn-hero-white">
+            <i class="bi bi-rocket-takeoff-fill me-2"></i>Explore Features
+          </a>
+          <a href="#sos" class="btn btn-hero-red">
+            <i class="bi bi-exclamation-octagon-fill me-2"></i>Trigger SOS
+          </a>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="hero-trust">
+          <div class="htrust-item">
+            <i class="bi bi-shield-fill-check"></i>
+            <span>End-to-End Encrypted</span>
+          </div>
+          <div class="htrust-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>GPS Precision</span>
+          </div>
+          <div class="htrust-item">
+            <i class="bi bi-lightning-charge-fill"></i>
+            <span>&lt;3s Alert Delivery</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Floating SOS phone mockup -->
+      <div class="col-lg-6 d-flex justify-content-center">
+        <div class="hero-phone-wrap">
+          <!-- Glow rings behind phone -->
+          <div class="hp-ring hp-r1"></div>
+          <div class="hp-ring hp-r2"></div>
+          <div class="hp-ring hp-r3"></div>
+
+          <div class="hero-phone">
+            <!-- Phone notch -->
+            <div class="hp-notch"></div>
+            <!-- Screen content -->
+            <div class="hp-screen">
+              <div class="hp-status-bar">
+                <span class="hp-time" id="heroPhoneTime">09:41</span>
+                <div class="hp-icons">
+                  <i class="bi bi-wifi"></i>
+                  <i class="bi bi-battery-full"></i>
+                </div>
+              </div>
+              <div class="hp-app-header">
+                <i class="bi bi-shield-heart-fill"></i>
+                <span>She Shield AI</span>
+              </div>
+              <!-- Mini SOS button on phone -->
+              <div class="hp-sos-wrap">
+                <div class="hp-sos-ring"></div>
+                <div class="hp-sos-btn">
+                  <span>SOS</span>
+                </div>
+              </div>
+              <div class="hp-location-bar">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>Location Active</span>
+                <span class="hp-live-dot"></span>
+              </div>
+              <div class="hp-contacts-row">
+                <div class="hp-contact-dot" style="background:#e91e8c">M</div>
+                <div class="hp-contact-dot" style="background:#8b5cf6">S</div>
+                <div class="hp-contact-dot" style="background:#10b981">D</div>
+                <span class="hp-contacts-label">3 contacts alerted</span>
+              </div>
+            </div>
+            <!-- Home bar -->
+            <div class="hp-home-bar"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stats bar — full width below split -->
+    <div class="hero-stats mt-5">
+      <div class="hstat">
+        <div class="hstat-num"><span class="counter" data-target="50000">0</span>+</div>
+        <div class="hstat-lbl">Women Protected</div>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <div class="hstat-num"><span class="counter" data-target="99">0</span>%</div>
+        <div class="hstat-lbl">Alert Success Rate</div>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <div class="hstat-num">24<span style="font-size:1.1rem">/7</span></div>
+        <div class="hstat-lbl">Always Active</div>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <div class="hstat-num"><span class="counter" data-target="3">0</span>s</div>
+        <div class="hstat-lbl">Alert Delivery</div>
+      </div>
+    </div>
+
+    <div class="scroll-hint mt-4">
+      <i class="bi bi-chevron-double-down"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE TRUST BAR ── -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span><i class="bi bi-shield-fill-check"></i> End-to-End Encrypted</span>
+    <span><i class="bi bi-geo-alt-fill"></i> Real-Time GPS</span>
+    <span><i class="bi bi-lightning-charge-fill"></i> &lt;3s Alert Delivery</span>
+    <span><i class="bi bi-mic-fill"></i> Voice Activated</span>
+    <span><i class="bi bi-telephone-fill"></i> Fake Call Escape</span>
+    <span><i class="bi bi-cloud-check-fill"></i> AWS Serverless</span>
+    <span><i class="bi bi-people-fill"></i> 50,000+ Protected</span>
+    <span><i class="bi bi-award-fill"></i> Innovation Challenge 2025</span>
+    <!-- duplicate for seamless loop -->
+    <span><i class="bi bi-shield-fill-check"></i> End-to-End Encrypted</span>
+    <span><i class="bi bi-geo-alt-fill"></i> Real-Time GPS</span>
+    <span><i class="bi bi-lightning-charge-fill"></i> &lt;3s Alert Delivery</span>
+    <span><i class="bi bi-mic-fill"></i> Voice Activated</span>
+    <span><i class="bi bi-telephone-fill"></i> Fake Call Escape</span>
+    <span><i class="bi bi-cloud-check-fill"></i> AWS Serverless</span>
+    <span><i class="bi bi-people-fill"></i> 50,000+ Protected</span>
+    <span><i class="bi bi-award-fill"></i> Innovation Challenge 2025</span>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section id="features" class="section-pad">
+  <div class="container">
+    <div class="sec-head text-center">
+      <span class="sec-chip">What We Offer</span>
+      <h2 class="sec-title">Powerful Safety Features</h2>
+      <p class="sec-sub">Six intelligent tools engineered to protect, alert, and empower — every single day.</p>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <div class="col-md-6 col-lg-4">
+        <div class="feat-card" data-color="red" data-reveal>
+          <div class="feat-icon-wrap" style="--ic:#ff4d4d;--ib:#fff0f0">
+            <i class="bi bi-exclamation-octagon-fill"></i>
+          </div>
+          <div class="feat-num">01</div>
+          <h5>One Tap SOS Alert</h5>
+          <p>Instantly broadcast your GPS location and emergency alert to all saved contacts with a single tap.</p>
+          <div class="feat-tag">Core Feature</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feat-card" data-color="blue" data-reveal>
+          <div class="feat-icon-wrap" style="--ic:#3b82f6;--ib:#eff6ff">
+            <i class="bi bi-geo-alt-fill"></i>
+          </div>
+          <div class="feat-num">02</div>
+          <h5>Live Location Sharing</h5>
+          <p>Share real-time GPS coordinates with trusted contacts so they always know where you are.</p>
+          <div class="feat-tag">GPS Powered</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feat-card" data-color="purple" data-reveal>
+          <div class="feat-icon-wrap" style="--ic:#8b5cf6;--ib:#f5f3ff">
+            <i class="bi bi-mic-fill"></i>
+          </div>
+          <div class="feat-num">03</div>
+          <h5>Voice Activated Trigger</h5>
+          <p>Say "Help", "Save Me", or "Emergency" — She Shield AI auto-triggers SOS hands-free.</p>
+          <div class="feat-tag">AI Powered</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feat-card" data-color="green" data-reveal>
+          <div class="feat-icon-wrap" style="--ic:#10b981;--ib:#ecfdf5">
+            <i class="bi bi-telephone-fill"></i>
+          </div>
+          <div class="feat-num">04</div>
+          <h5>Fake Call Escape</h5>
+          <p>Simulate an incoming call to exit uncomfortable situations discreetly and safely.</p>
+          <div class="feat-tag">Stealth Mode</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feat-card" data-color="pink" data-reveal>
+          <div class="feat-icon-wrap" style="--ic:#e91e8c;--ib:#fce4ec">
+            <i class="bi bi-person-lines-fill"></i>
+          </div>
+          <div class="feat-num">05</div>
+          <h5>Emergency Contacts</h5>
+          <p>Store trusted contacts locally. All contacts receive simultaneous alerts during SOS.</p>
+          <div class="feat-tag">Local Storage</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feat-card" data-color="orange" data-reveal>
+          <div class="feat-icon-wrap" style="--ic:#f59e0b;--ib:#fffbeb">
+            <i class="bi bi-lightbulb-fill"></i>
+          </div>
+          <div class="feat-num">06</div>
+          <h5>Safety Tips Assistant</h5>
+          <p>Curated AI-powered safety guidelines to keep you aware, prepared, and protected.</p>
+          <div class="feat-tag">Smart Tips</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section-pad how-section">
+  <div class="container">
+    <div class="sec-head text-center">
+      <span class="sec-chip">Simple &amp; Fast</span>
+      <h2 class="sec-title">How She Shield AI Works</h2>
+      <p class="sec-sub">Three steps. Under 3 seconds. You're protected.</p>
+    </div>
+    <div class="row g-4 mt-3 justify-content-center">
+      <div class="col-md-4">
+        <div class="how-card">
+          <div class="how-step-num">01</div>
+          <div class="how-icon"><i class="bi bi-hand-index-thumb-fill"></i></div>
+          <h5>Tap SOS</h5>
+          <p>Press the SOS button once. She Shield AI immediately activates your emergency protocol.</p>
+          <div class="how-connector"></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="how-card">
+          <div class="how-step-num">02</div>
+          <div class="how-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <h5>Location Captured</h5>
+          <p>Your precise GPS coordinates are captured and packaged with a timestamp in milliseconds.</p>
+          <div class="how-connector"></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="how-card">
+          <div class="how-step-num">03</div>
+          <div class="how-icon"><i class="bi bi-send-fill"></i></div>
+          <h5>Contacts Alerted</h5>
+          <p>All saved emergency contacts receive an instant SMS alert with your live location link.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOS SECTION (HERO FOCUS) ── -->
+<section id="sos" class="sos-section">
+  <!-- Animated background rings -->
+  <div class="sos-bg-ring r1"></div>
+  <div class="sos-bg-ring r2"></div>
+  <div class="sos-bg-ring r3"></div>
+  <!-- Radial spotlight under button -->
+  <div class="sos-spotlight"></div>
+
+  <div class="container position-relative" style="z-index:2">
+    <div class="sec-head text-center mb-0">
+      <span class="sec-chip chip-red">Emergency Response</span>
+      <h2 class="sec-title text-white">SOS Emergency Alert</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.6)">
+        One press. Your GPS is captured. Every contact is alerted. Help is on the way.
+      </p>
+    </div>
+
+    <!-- Central SOS arena -->
+    <div class="sos-arena">
+      <!-- Pulse rings -->
+      <div class="pulse-ring pr1"></div>
+      <div class="pulse-ring pr2"></div>
+      <div class="pulse-ring pr3"></div>
+      <div class="pulse-ring pr4"></div>
+
+      <!-- The button -->
+      <button id="sosBtn" class="sos-btn" onclick="triggerSOS()">
+        <div class="sos-inner">
+          <i class="bi bi-exclamation-triangle-fill sos-icon" id="sosIcon"></i>
+          <span class="sos-label" id="sosBtnText">SOS</span>
+          <span class="sos-hint">TAP TO ALERT</span>
+        </div>
+        <div id="sosSpinner" class="sos-spinner d-none">
+          <div class="spinner-border text-white" role="status"></div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Status bar -->
+    <div class="sos-status-bar">
+      <div class="ssb-item">
+        <i class="bi bi-shield-fill-check"></i>
+        <span>System Ready</span>
+      </div>
+      <div class="ssb-item">
+        <i class="bi bi-wifi"></i>
+        <span>Connected</span>
+      </div>
+      <div class="ssb-item" id="contactCountBadge">
+        <i class="bi bi-people-fill"></i>
+        <span id="contactCountText">0 Contacts</span>
+      </div>
+    </div>
+
+    <!-- Location display -->
+    <div id="locationDisplay" class="loc-display d-none">
+      <div class="loc-icon"><i class="bi bi-geo-alt-fill"></i></div>
+      <div>
+        <div class="loc-label">Your Location Captured</div>
+        <div class="loc-coords" id="locationText">Fetching…</div>
+      </div>
+      <div class="loc-pulse"></div>
+    </div>
+
+    <!-- Secondary action buttons -->
+    <div class="sos-actions">
+      <button class="sos-action-btn" data-bs-toggle="modal" data-bs-target="#fakeCallModal">
+        <div class="sab-icon" style="background:rgba(16,185,129,.15);color:#10b981">
+          <i class="bi bi-telephone-inbound-fill"></i>
+        </div>
+        <span>Fake Call</span>
+      </button>
+      <button class="sos-action-btn" id="voiceBtn" onclick="toggleVoice()">
+        <div class="sab-icon" style="background:rgba(139,92,246,.15);color:#8b5cf6">
+          <i class="bi bi-mic-fill" id="voiceIcon"></i>
+        </div>
+        <span id="voiceBtnLabel">Voice Detect</span>
+      </button>
+    </div>
+
+    <!-- Voice status -->
+    <div id="voiceStatus" class="voice-pill d-none"></div>
+  </div>
+</section>
+
+<!-- ── AI SAFETY ASSISTANT ── -->
+<section id="ai-assistant" class="section-pad ai-section">
+  <!-- Background decoration -->
+  <div class="ai-bg-blob ab1"></div>
+  <div class="ai-bg-blob ab2"></div>
+
+  <div class="container position-relative" style="z-index:2">
+
+    <!-- Section header -->
+    <div class="sec-head text-center mb-5">
+      <span class="sec-chip ai-chip">
+        <i class="bi bi-cpu-fill me-1"></i>AI Powered
+      </span>
+      <h2 class="sec-title text-white">AI Safety Assistant</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.6)">
+        Speak naturally. She Shield AI listens, understands, and acts — in real time.
+      </p>
+    </div>
+
+    <div class="row g-4 align-items-start">
+
+      <!-- LEFT: Voice-to-Text + Mic -->
+      <div class="col-lg-5">
+        <div class="ai-card">
+          <div class="ai-card-header">
+            <div class="ai-card-icon" style="background:rgba(233,30,140,.15);color:var(--pink)">
+              <i class="bi bi-mic-fill"></i>
+            </div>
+            <div>
+              <div class="ai-card-title">Voice to Text</div>
+              <div class="ai-card-sub">Speak — see your words appear live</div>
+            </div>
+          </div>
+
+          <!-- Microphone animation + button -->
+          <div class="ai-mic-stage">
+            <!-- Animated rings shown while listening -->
+            <div class="ai-mic-rings" id="aiMicRings">
+              <div class="amr amr1"></div>
+              <div class="amr amr2"></div>
+              <div class="amr amr3"></div>
+            </div>
+            <!-- Main mic button -->
+            <button class="ai-mic-btn" id="aiMicBtn" onclick="toggleAIVoice()" title="Start / Stop listening">
+              <i class="bi bi-mic-fill" id="aiMicIcon"></i>
+            </button>
+          </div>
+
+          <!-- Live transcript display -->
+          <div class="ai-transcript-box" id="aiTranscriptBox">
+            <div class="ai-transcript-placeholder" id="aiTranscriptPlaceholder">
+              <i class="bi bi-soundwave me-2"></i>Your speech will appear here…
+            </div>
+            <div class="ai-transcript-text" id="aiTranscriptText"></div>
+          </div>
+
+          <!-- Status pill -->
+          <div class="ai-status-pill" id="aiStatusPill">
+            <span class="ai-status-dot" id="aiStatusDot"></span>
+            <span id="aiStatusText">Ready — tap mic to start</span>
+          </div>
+
+          <!-- Fallback message (shown if SR not supported) -->
+          <div class="ai-fallback d-none" id="aiFallback">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Voice recognition requires Chrome or Edge browser.
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Commands + Danger Mode -->
+      <div class="col-lg-7">
+
+        <!-- Voice Commands card -->
+        <div class="ai-card mb-4">
+          <div class="ai-card-header mb-3">
+            <div class="ai-card-icon" style="background:rgba(139,92,246,.15);color:#8b5cf6">
+              <i class="bi bi-terminal-fill"></i>
+            </div>
+            <div>
+              <div class="ai-card-title">Voice Commands</div>
+              <div class="ai-card-sub">Say a command — watch it execute</div>
+            </div>
+          </div>
+
+          <!-- Command chips -->
+          <div class="ai-cmd-grid">
+            <div class="ai-cmd-chip" data-cmd="trigger sos">
+              <i class="bi bi-exclamation-octagon-fill"></i>
+              <span>"Trigger SOS"</span>
+              <div class="ai-cmd-action">Fires SOS alert</div>
+            </div>
+            <div class="ai-cmd-chip" data-cmd="show contacts">
+              <i class="bi bi-people-fill"></i>
+              <span>"Show Contacts"</span>
+              <div class="ai-cmd-action">Scrolls to contacts</div>
+            </div>
+            <div class="ai-cmd-chip" data-cmd="fake call">
+              <i class="bi bi-telephone-inbound-fill"></i>
+              <span>"Fake Call"</span>
+              <div class="ai-cmd-action">Opens call modal</div>
+            </div>
+            <div class="ai-cmd-chip" data-cmd="help">
+              <i class="bi bi-shield-fill-check"></i>
+              <span>"Help"</span>
+              <div class="ai-cmd-action">Triggers SOS</div>
+            </div>
+            <div class="ai-cmd-chip" data-cmd="save me">
+              <i class="bi bi-heart-pulse"></i>
+              <span>"Save Me"</span>
+              <div class="ai-cmd-action">Triggers SOS</div>
+            </div>
+            <div class="ai-cmd-chip" data-cmd="emergency">
+              <i class="bi bi-bell-fill"></i>
+              <span>"Emergency"</span>
+              <div class="ai-cmd-action">Triggers SOS</div>
+            </div>
+          </div>
+
+          <!-- Last command result -->
+          <div class="ai-cmd-result d-none" id="aiCmdResult">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <span id="aiCmdResultText">Voice command recognized</span>
+          </div>
+        </div>
+
+        <!-- Danger Detection Mode card -->
+        <div class="ai-card ai-danger-card">
+          <div class="ai-card-header mb-3">
+            <div class="ai-card-icon" style="background:rgba(239,68,68,.15);color:#ef4444">
+              <i class="bi bi-shield-exclamation"></i>
+            </div>
+            <div>
+              <div class="ai-card-title">Danger Detection Mode</div>
+              <div class="ai-card-sub">Continuous background listening for emergency words</div>
+            </div>
+          </div>
+
+          <!-- Danger keywords display -->
+          <div class="ai-danger-keywords mb-3">
+            <span class="ai-kw-badge">help</span>
+            <span class="ai-kw-badge">save me</span>
+            <span class="ai-kw-badge">danger</span>
+            <span class="ai-kw-badge">unsafe</span>
+            <span class="ai-kw-badge">emergency</span>
+          </div>
+
+          <!-- Toggle button -->
+          <button class="ai-danger-btn" id="aiDangerBtn" onclick="toggleDangerMode()">
+            <i class="bi bi-shield-fill-exclamation me-2" id="aiDangerIcon"></i>
+            <span id="aiDangerBtnText">Start Safety Listening</span>
+          </button>
+
+          <!-- Danger mode status -->
+          <div class="ai-danger-status mt-3 d-none" id="aiDangerStatus">
+            <div class="ai-danger-live">
+              <span class="ai-danger-dot"></span>
+              <span id="aiDangerStatusText">Listening for danger keywords…</span>
+            </div>
+          </div>
+
+          <!-- Detected keyword alert -->
+          <div class="ai-detected-alert d-none" id="aiDetectedAlert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Keyword detected: <strong id="aiDetectedWord"></strong> — SOS triggered!
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EMERGENCY CONTACTS ── -->
+<section id="contacts" class="section-pad bg-offwhite">
+  <div class="container">
+    <div class="sec-head text-center">
+      <span class="sec-chip">Trusted Network</span>
+      <h2 class="sec-title">Emergency Contacts</h2>
+      <p class="sec-sub">Your safety network — stored privately on your device, never in the cloud.</p>
+    </div>
+
+    <div class="row g-4 mt-2">
+      <!-- Form -->
+      <div class="col-lg-5">
+        <div class="glass-card contact-form-card">
+          <div class="card-header-custom">
+            <div class="chc-icon"><i class="bi bi-person-plus-fill"></i></div>
+            <div>
+              <div class="chc-title">Add New Contact</div>
+              <div class="chc-sub">Saved locally on your device</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label-custom">Contact Name</label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-person"></i>
+              <input type="text" id="contactName" class="form-input" placeholder="Mom, Sister, Friend…"/>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label-custom">Relationship</label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-heart"></i>
+              <input type="text" id="contactRelation" class="form-input" placeholder="Mother, Friend, Colleague…"/>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label-custom">Phone Number</label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-telephone"></i>
+              <input type="tel" id="contactPhone" class="form-input" placeholder="+91 98765 43210"/>
+            </div>
+          </div>
+          <button class="btn btn-add-contact w-100" onclick="addContact()">
+            <i class="bi bi-plus-circle-fill me-2"></i>Add to Safety Network
+          </button>
+        </div>
+      </div>
+
+      <!-- List -->
+      <div class="col-lg-7">
+        <div class="contacts-list-header">
+          <h6><i class="bi bi-people-fill me-2 text-pink"></i>Saved Contacts</h6>
+          <span class="contacts-count" id="contactsCountBadge">0 saved</span>
+        </div>
+        <div id="contactsList">
+          <div class="empty-contacts" id="noContactsMsg">
+            <div class="empty-icon"><i class="bi bi-person-x"></i></div>
+            <p>No contacts yet. Add your first emergency contact.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SAFETY TIPS ── -->
+<section id="tips" class="section-pad tips-section">
+  <div class="container">
+    <div class="sec-head text-center">
+      <span class="sec-chip">Stay Prepared</span>
+      <h2 class="sec-title">Safety Tips for Women</h2>
+      <p class="sec-sub">Smart habits that can make a real difference. Stay aware, stay prepared, stay safe.</p>
+    </div>
+    <div class="row g-4 mt-2">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="tip-card">
+          <div class="tip-top" style="--tc:#3b82f6">
+            <div class="tip-emoji-wrap" style="background:#eff6ff"><span>📍</span></div>
+            <div class="tip-number">01</div>
+          </div>
+          <h6>Share Your Location</h6>
+          <p>Always share live location with a trusted person when traveling alone, especially at night.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="tip-card">
+          <div class="tip-top" style="--tc:#10b981">
+            <div class="tip-emoji-wrap" style="background:#ecfdf5"><span>🔋</span></div>
+            <div class="tip-number">02</div>
+          </div>
+          <h6>Keep Phone Charged</h6>
+          <p>Maintain at least 30% battery when going out. Carry a power bank for emergencies.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="tip-card">
+          <div class="tip-top" style="--tc:#f59e0b">
+            <div class="tip-emoji-wrap" style="background:#fffbeb"><span>🚗</span></div>
+            <div class="tip-number">03</div>
+          </div>
+          <h6>Verify Your Ride</h6>
+          <p>Always verify cab driver details and share ride info with a contact before boarding.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="tip-card">
+          <div class="tip-top" style="--tc:#e91e8c">
+            <div class="tip-emoji-wrap" style="background:#fce4ec"><span>🗣️</span></div>
+            <div class="tip-number">04</div>
+          </div>
+          <h6>Trust Your Instincts</h6>
+          <p>If something feels wrong, it probably is. Leave the situation immediately and seek help.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="tip-card">
+          <div class="tip-top" style="--tc:#8b5cf6">
+            <div class="tip-emoji-wrap" style="background:#f5f3ff"><span>📞</span></div>
+            <div class="tip-number">05</div>
+          </div>
+          <h6>Know Emergency Numbers</h6>
+          <p>Save Women Helpline (1091), Police (100), and Ambulance (108) in your speed dial.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="tip-card">
+          <div class="tip-top" style="--tc:#ef4444">
+            <div class="tip-emoji-wrap" style="background:#fef2f2"><span>💡</span></div>
+            <div class="tip-number">06</div>
+          </div>
+          <h6>Stay in Lit Areas</h6>
+          <p>Avoid dark alleys and isolated areas. Stick to well-lit, populated routes when alone.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── AWS ARCHITECTURE ── -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="sec-head text-center">
+      <span class="sec-chip">Cloud Infrastructure</span>
+      <h2 class="sec-title">Powered by AWS</h2>
+      <p class="sec-sub">Enterprise-grade serverless infrastructure — built to respond in milliseconds when it matters most.</p>
+    </div>
+
+    <!-- Pipeline flow -->
+    <div class="arch-pipeline">
+      <div class="ap-step">
+        <div class="ap-icon" style="--ac:#f59e0b"><i class="bi bi-globe2"></i></div>
+        <div class="ap-label">S3 + CloudFront</div>
+        <div class="ap-sub">Frontend Hosting</div>
+      </div>
+      <div class="ap-arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+      <div class="ap-step">
+        <div class="ap-icon" style="--ac:#3b82f6"><i class="bi bi-diagram-3-fill"></i></div>
+        <div class="ap-label">API Gateway</div>
+        <div class="ap-sub">REST Endpoints</div>
+      </div>
+      <div class="ap-arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+      <div class="ap-step">
+        <div class="ap-icon" style="--ac:#10b981"><i class="bi bi-lightning-charge-fill"></i></div>
+        <div class="ap-label">AWS Lambda</div>
+        <div class="ap-sub">SOS Processing</div>
+      </div>
+      <div class="ap-arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+      <div class="ap-step">
+        <div class="ap-icon" style="--ac:#ef4444"><i class="bi bi-bell-fill"></i></div>
+        <div class="ap-label">Amazon SNS</div>
+        <div class="ap-sub">SMS Alerts</div>
+      </div>
+      <div class="ap-arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+      <div class="ap-step">
+        <div class="ap-icon" style="--ac:#8b5cf6"><i class="bi bi-database-fill"></i></div>
+        <div class="ap-label">DynamoDB</div>
+        <div class="ap-sub">Data Storage</div>
+      </div>
+    </div>
+
+    <!-- AWS cards -->
+    <div class="row g-4 mt-2">
+      <div class="col-md-6 col-lg-4">
+        <div class="aws-card">
+          <div class="aws-card-top" style="--aw:#f59e0b">
+            <div class="aws-icon-box"><i class="bi bi-globe2"></i></div>
+            <span class="aws-badge">Storage</span>
+          </div>
+          <h6>Amazon S3 + CloudFront</h6>
+          <p>Hosts the static frontend with global CDN delivery for fast load times worldwide.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="aws-card">
+          <div class="aws-card-top" style="--aw:#3b82f6">
+            <div class="aws-icon-box"><i class="bi bi-diagram-3-fill"></i></div>
+            <span class="aws-badge">Gateway</span>
+          </div>
+          <h6>Amazon API Gateway</h6>
+          <p>Manages REST API endpoints, routing SOS requests securely to Lambda functions.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="aws-card">
+          <div class="aws-card-top" style="--aw:#10b981">
+            <div class="aws-icon-box"><i class="bi bi-lightning-charge-fill"></i></div>
+            <span class="aws-badge">Serverless</span>
+          </div>
+          <h6>AWS Lambda</h6>
+          <p>Serverless functions process SOS alerts, extract location data, and trigger notifications.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="aws-card">
+          <div class="aws-card-top" style="--aw:#ef4444">
+            <div class="aws-icon-box"><i class="bi bi-bell-fill"></i></div>
+            <span class="aws-badge">Notifications</span>
+          </div>
+          <h6>Amazon SNS</h6>
+          <p>Sends instant SMS and push alerts to all emergency contacts when SOS is triggered.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="aws-card">
+          <div class="aws-card-top" style="--aw:#8b5cf6">
+            <div class="aws-icon-box"><i class="bi bi-database-fill"></i></div>
+            <span class="aws-badge">Database</span>
+          </div>
+          <h6>Amazon DynamoDB</h6>
+          <p>NoSQL database stores contacts, SOS event logs, and user profiles with millisecond latency.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="aws-card">
+          <div class="aws-card-top" style="--aw:#e91e8c">
+            <div class="aws-icon-box"><i class="bi bi-shield-lock-fill"></i></div>
+            <span class="aws-badge">Security</span>
+          </div>
+          <h6>AWS IAM + Cognito</h6>
+          <p>Secure authentication and role-based access control for all platform users.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Innovation badge -->
+    <div class="innovation-banner mt-5">
+      <div class="ib-left">
+        <div class="ib-icon"><i class="bi bi-trophy-fill"></i></div>
+        <div>
+          <div class="ib-title">College Innovation Challenge 2025</div>
+          <div class="ib-sub">Women's Day Special Edition · AI + Cloud + Safety</div>
+        </div>
+      </div>
+      <div class="ib-right">
+        <span class="ib-tag">Frontend Only</span>
+        <span class="ib-tag">Backend Ready</span>
+        <span class="ib-tag">AWS Serverless</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top row gy-4 align-items-center">
+      <div class="col-md-4">
+        <div class="footer-brand">
+          <i class="bi bi-shield-heart-fill"></i> She Shield AI
+        </div>
+        <p class="footer-tagline">Your Smart Safety Companion</p>
+        <p class="footer-copy-small">Built with ❤️ for Women's Safety</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <div class="footer-badge">
+          <i class="bi bi-award-fill me-2"></i>College Innovation Challenge 2025
+        </div>
+        <div class="footer-badge mt-2">
+          <i class="bi bi-calendar-heart me-2"></i>Women's Day Special
+        </div>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <div class="footer-socials">
+          <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
+        <div class="footer-helpline mt-3">
+          <span><i class="bi bi-telephone-fill me-1"></i>Women Helpline: <strong>1091</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 She Shield AI. All rights reserved.</span>
+      <span>Made with <i class="bi bi-heart-pulse" style="color:#e91e8c"></i> for a safer world.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── FAKE CALL MODAL ── -->
+<div class="modal fade" id="fakeCallModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content fake-call-card">
+      <div class="modal-body p-0">
+        <!-- Phone top bar -->
+        <div class="fc-header">
+          <div class="fc-signal">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="fc-time" id="fcTime">12:00</div>
+        </div>
+        <!-- Caller info -->
+        <div class="fc-body text-center">
+          <div class="fc-avatar">
+            <i class="bi bi-person-fill"></i>
+            <div class="fc-avatar-ring"></div>
+          </div>
+          <div class="fc-name">Mom</div>
+          <div class="fc-status">
+            <span class="fc-dot"></span> Incoming Call…
+          </div>
+          <!-- Wave bars -->
+          <div class="fc-wave">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <!-- Actions -->
+        <div class="fc-actions">
+          <div class="fc-action-group">
+            <button class="fc-btn fc-reject" onclick="rejectCall()">
+              <i class="bi bi-telephone-x-fill"></i>
+            </button>
+            <span class="fc-btn-label">Decline</span>
+          </div>
+          <div class="fc-action-group">
+            <button class="fc-btn fc-accept" onclick="acceptCall()">
+              <i class="bi bi-telephone-fill"></i>
+            </button>
+            <span class="fc-btn-label">Accept</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+<!-- ── SAFETY CHATBOT ── -->
+
+<!-- Floating trigger button -->
+<button class="cb-fab" id="cbFab" onclick="toggleChatbot()" aria-label="Open Safety Chatbot">
+  <i class="bi bi-chat-heart-fill cb-fab-icon" id="cbFabIcon"></i>
+  <span class="cb-fab-badge" id="cbFabBadge">1</span>
+</button>
+
+<!-- Chatbot panel -->
+<div class="cb-panel" id="cbPanel" role="dialog" aria-label="She Shield AI Chatbot">
+
+  <!-- Header -->
+  <div class="cb-header">
+    <div class="cb-header-left">
+      <div class="cb-avatar">
+        <i class="bi bi-shield-heart-fill"></i>
+        <span class="cb-online-dot"></span>
+      </div>
+      <div>
+        <div class="cb-name">She Shield AI</div>
+        <div class="cb-status-line">
+          <span class="cb-status-dot"></span>Safety Assistant · Always Here
+        </div>
+      </div>
+    </div>
+    <div class="cb-header-right">
+      <!-- Language selector -->
+      <select class="cb-lang-select" id="cbLang" onchange="chatbotSetLang(this.value)" aria-label="Select language">
+        <option value="en">🇬🇧 EN</option>
+        <option value="hi">🇮🇳 HI</option>
+        <option value="ta">🇮🇳 TA</option>
+        <option value="tg">🗣️ Tanglish</option>
+      </select>
+      <button class="cb-close-btn" onclick="toggleChatbot()" aria-label="Close chatbot">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Messages area -->
+  <div class="cb-messages" id="cbMessages"></div>
+
+  <!-- Typing indicator (hidden by default) -->
+  <div class="cb-typing d-none" id="cbTyping">
+    <div class="cb-typing-avatar"><i class="bi bi-shield-heart-fill"></i></div>
+    <div class="cb-typing-dots">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Quick action buttons -->
+  <div class="cb-quick-actions" id="cbQuickActions">
+    <button class="cb-qa-btn cb-qa-sos"   onclick="chatbotQuickAction('sos')">
+      <i class="bi bi-exclamation-octagon-fill"></i> SOS
+    </button>
+    <button class="cb-qa-btn cb-qa-tips"  onclick="chatbotQuickAction('tips')">
+      <i class="bi bi-lightbulb-fill"></i> Safety Tips
+    </button>
+    <button class="cb-qa-btn cb-qa-cont"  onclick="chatbotQuickAction('contacts')">
+      <i class="bi bi-people-fill"></i> Contacts
+    </button>
+    <button class="cb-qa-btn cb-qa-call"  onclick="chatbotQuickAction('fakecall')">
+      <i class="bi bi-telephone-inbound-fill"></i> Fake Call
+    </button>
+    <button class="cb-qa-btn cb-qa-adv"   onclick="chatbotQuickAction('advice')">
+      <i class="bi bi-shield-check"></i> Advice
+    </button>
+  </div>
+
+  <!-- Input row -->
+  <div class="cb-input-row">
+    <input
+      type="text"
+      class="cb-input"
+      id="cbInput"
+      placeholder="Type a message…"
+      autocomplete="off"
+      onkeydown="if(event.key==='Enter') chatbotSend()"
+    />
+    <button class="cb-send-btn" onclick="chatbotSend()" aria-label="Send message">
+      <i class="bi bi-send-fill"></i>
+    </button>
+  </div>
+
+</div>
+<!-- ── END CHATBOT ── -->
+
+</body>
+</html>
